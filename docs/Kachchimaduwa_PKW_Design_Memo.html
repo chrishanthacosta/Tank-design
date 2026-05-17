@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Prepared by C. Costa" />
+  <title>Kachchimaduwa PKW Design Memo</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Kachchimaduwa PKW Design Memo</h1>
+<p class="subtitle">Kachchimaduwa Tank Spillway, Sri Lanka</p>
+<p class="author">Prepared by C. Costa</p>
+<p class="date">May 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#project-background" id="toc-project-background"><span
+class="toc-section-number">1</span> 1. Project background</a>
+<ul>
+<li><a href="#reference-drawings" id="toc-reference-drawings"><span
+class="toc-section-number">1.1</span> 1.1 Reference drawings</a></li>
+<li><a href="#fixed-inputs" id="toc-fixed-inputs"><span
+class="toc-section-number">1.2</span> 1.2 Fixed inputs</a></li>
+</ul></li>
+<li><a href="#hydraulic-design" id="toc-hydraulic-design"><span
+class="toc-section-number">2</span> 2. Hydraulic design</a>
+<ul>
+<li><a href="#design-flood-and-design-head"
+id="toc-design-flood-and-design-head"><span
+class="toc-section-number">2.1</span> 2.1 Design flood and design
+head</a></li>
+<li><a href="#rating-curve-type-c-lw-4.12"
+id="toc-rating-curve-type-c-lw-4.12"><span
+class="toc-section-number">2.2</span> 2.2 Rating curve (Type C, L/W =
+4.12)</a></li>
+</ul></li>
+<li><a href="#geometric-design" id="toc-geometric-design"><span
+class="toc-section-number">3</span> 3. Geometric design</a>
+<ul>
+<li><a href="#dimensionless-ratios-adopted-vs-recommended"
+id="toc-dimensionless-ratios-adopted-vs-recommended"><span
+class="toc-section-number">3.1</span> 3.1 Dimensionless ratios — adopted
+vs recommended</a></li>
+<li><a href="#adopted-pkw-geometry-one-repeating-unit"
+id="toc-adopted-pkw-geometry-one-repeating-unit"><span
+class="toc-section-number">3.2</span> 3.2 Adopted PKW geometry (one
+repeating unit)</a></li>
+<li><a href="#plan-layout-one-unit-schematic"
+id="toc-plan-layout-one-unit-schematic"><span
+class="toc-section-number">3.3</span> 3.3 Plan layout (one unit,
+schematic)</a></li>
+<li><a href="#outlet-key-section-along-centreline"
+id="toc-outlet-key-section-along-centreline"><span
+class="toc-section-number">3.4</span> 3.4 Outlet-key section (along
+centreline)</a></li>
+</ul></li>
+<li><a href="#crest-profile-and-nappe-behaviour"
+id="toc-crest-profile-and-nappe-behaviour"><span
+class="toc-section-number">4</span> 4. Crest profile and nappe
+behaviour</a></li>
+<li><a href="#reinforced-concrete-structural-design-m30-fe500"
+id="toc-reinforced-concrete-structural-design-m30-fe500"><span
+class="toc-section-number">5</span> 5. Reinforced-concrete structural
+design (M30 / Fe500)</a>
+<ul>
+<li><a href="#side-walls-design-action"
+id="toc-side-walls-design-action"><span
+class="toc-section-number">5.1</span> 5.1 Side walls — design
+action</a></li>
+<li><a href="#inlet-and-outlet-apex-walls"
+id="toc-inlet-and-outlet-apex-walls"><span
+class="toc-section-number">5.2</span> 5.2 Inlet and outlet apex
+walls</a></li>
+<li><a href="#outlet-floor-sloping-ramp-2.0-m-cantilever-overhang"
+id="toc-outlet-floor-sloping-ramp-2.0-m-cantilever-overhang"><span
+class="toc-section-number">5.3</span> 5.3 Outlet floor (sloping ramp +
+2.0 m cantilever overhang)</a></li>
+</ul></li>
+<li><a href="#base-slab-cutoffs-and-uplift"
+id="toc-base-slab-cutoffs-and-uplift"><span
+class="toc-section-number">6</span> 6. Base slab, cutoffs and uplift</a>
+<ul>
+<li><a href="#base-slab-and-cutoffs"
+id="toc-base-slab-and-cutoffs"><span
+class="toc-section-number">6.1</span> 6.1 Base slab and cutoffs</a></li>
+<li><a href="#lanes-weighted-creep-ratio-static-no-flow"
+id="toc-lanes-weighted-creep-ratio-static-no-flow"><span
+class="toc-section-number">6.2</span> 6.2 Lane’s weighted creep ratio
+(static, no flow)</a></li>
+<li><a href="#uplift-management" id="toc-uplift-management"><span
+class="toc-section-number">6.3</span> 6.3 Uplift management</a></li>
+</ul></li>
+<li><a href="#stilling-basin-usbr-type-iii"
+id="toc-stilling-basin-usbr-type-iii"><span
+class="toc-section-number">7</span> 7. Stilling basin (USBR Type
+III)</a>
+<ul>
+<li><a href="#appurtenances" id="toc-appurtenances"><span
+class="toc-section-number">7.1</span> 7.1 Appurtenances</a></li>
+</ul></li>
+<li><a href="#levels-schedule" id="toc-levels-schedule"><span
+class="toc-section-number">8</span> 8. Levels schedule</a></li>
+<li><a href="#indicative-bill-of-quantities-whole-50.45-m-structure"
+id="toc-indicative-bill-of-quantities-whole-50.45-m-structure"><span
+class="toc-section-number">9</span> 9. Indicative bill of quantities
+(whole 50.45 m structure)</a></li>
+<li><a href="#open-items-and-cautions-for-the-next-stage"
+id="toc-open-items-and-cautions-for-the-next-stage"><span
+class="toc-section-number">10</span> 10. Open items and cautions for the
+next stage</a></li>
+<li><a href="#references" id="toc-references"><span
+class="toc-section-number">11</span> 11. References</a></li>
+</ul>
+</nav>
+<h1 data-number="1" id="project-background"><span
+class="header-section-number">1</span> 1. Project background</h1>
+<p>The existing 50.45 m linear spill at Kachchimaduwa Tank is to be
+replaced by a Piano Key Weir (PKW) at the same spill crest level (RL
+36.12 m MSL) to increase the discharge capacity of the spillway without
+sacrificing stored water. The new structure must fit within the existing
+50.45 m gap between the abutments and re-use the existing 1.7 × 1.7 m
+scour-gate opening on one side.</p>
+<h2 data-number="1.1" id="reference-drawings"><span
+class="header-section-number">1.1</span> 1.1 Reference drawings</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Drawing</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kachchimaduwa spill flat plan-Model.pdf</td>
+<td>Existing layout, abutments, scour gate, bund</td>
+</tr>
+<tr>
+<td>Kachchimaduwa spill new contour map.pdf</td>
+<td>Site contour survey of spill area</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="1.2" id="fixed-inputs"><span
+class="header-section-number">1.2</span> 1.2 Fixed inputs</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Symbol</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total weir width</td>
+<td>W</td>
+<td style="text-align: right;">50.45 m</td>
+</tr>
+<tr>
+<td>Spill crest RL (FSL — unchanged)</td>
+<td>—</td>
+<td style="text-align: right;">36.12 m MSL</td>
+</tr>
+<tr>
+<td>PKW height</td>
+<td>P</td>
+<td style="text-align: right;">2.10 m</td>
+</tr>
+<tr>
+<td>Base apron RL (= crest − P)</td>
+<td>—</td>
+<td style="text-align: right;">34.02 m MSL</td>
+</tr>
+<tr>
+<td>Tank bund top</td>
+<td>—</td>
+<td style="text-align: right;">38.10 m MSL</td>
+</tr>
+<tr>
+<td>Available head before overtopping</td>
+<td>—</td>
+<td style="text-align: right;">1.98 m</td>
+</tr>
+<tr>
+<td>Adopted PKW typology</td>
+<td>—</td>
+<td style="text-align: right;"><strong>Type C</strong> (downstream
+overhang only)</td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="2" id="hydraulic-design"><span
+class="header-section-number">2</span> 2. Hydraulic design</h1>
+<h2 data-number="2.1" id="design-flood-and-design-head"><span
+class="header-section-number">2.1</span> 2.1 Design flood and design
+head</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design discharge (confirmed by client)</td>
+<td style="text-align: right;">Q = 234 m³/s</td>
+</tr>
+<tr>
+<td>Design head over crest</td>
+<td style="text-align: right;">H = 1.50 m</td>
+</tr>
+<tr>
+<td>Design water level (HFL)</td>
+<td style="text-align: right;">RL 37.62 m MSL</td>
+</tr>
+<tr>
+<td>Freeboard to bund top</td>
+<td style="text-align: right;">0.48 m</td>
+</tr>
+<tr>
+<td>Approach velocity (A ≈ 250 m²)</td>
+<td style="text-align: right;">0.94 m/s</td>
+</tr>
+<tr>
+<td>Approach velocity head V²/2g</td>
+<td style="text-align: right;">0.045 m (negligible)</td>
+</tr>
+<tr>
+<td>Unit discharge q = Q/W</td>
+<td style="text-align: right;">4.64 m³/s/m</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="2.2" id="rating-curve-type-c-lw-4.12"><span
+class="header-section-number">2.2</span> 2.2 Rating curve (Type C, L/W =
+4.12)</h2>
+<p>Discharge formula used: <strong>Q = C_w · W · √(2g) · H^1.5</strong>,
+with C_w from Type-A PKW correlations (Machiels et al., Leite Ribeiro et
+al.) reduced by 0.85 to convert to Type C performance.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">H (m)</th>
+<th style="text-align: right;">H/P</th>
+<th style="text-align: right;">C_w</th>
+<th style="text-align: right;">Q (m³/s)</th>
+<th style="text-align: right;">Q / Q_sharp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">2.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">2.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">1.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">1.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0.61</td>
+<td style="text-align: right;">179</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.40</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">215</td>
+<td style="text-align: right;">1.4</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>1.50</strong></td>
+<td style="text-align: right;"><strong>0.71</strong></td>
+<td style="text-align: right;"><strong>0.57</strong></td>
+<td style="text-align: right;"><strong>234</strong></td>
+<td style="text-align: right;"><strong>1.36</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">1.60</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">1.32</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.80</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">275</td>
+<td style="text-align: right;">1.25</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.98 (bund top)</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">305</td>
+<td style="text-align: right;">1.21</td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="3" id="geometric-design"><span
+class="header-section-number">3</span> 3. Geometric design</h1>
+<h2 data-number="3.1"
+id="dimensionless-ratios-adopted-vs-recommended"><span
+class="header-section-number">3.1</span> 3.1 Dimensionless ratios —
+adopted vs recommended</h2>
+<table>
+<thead>
+<tr>
+<th>Ratio</th>
+<th style="text-align: right;">Recommended range</th>
+<th style="text-align: right;">Adopted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W_i / W_o</td>
+<td style="text-align: right;">1.25 – 1.50</td>
+<td style="text-align: right;">1.27</td>
+</tr>
+<tr>
+<td>B / P</td>
+<td style="text-align: right;">2.5 – 3.0</td>
+<td style="text-align: right;">3.00</td>
+</tr>
+<tr>
+<td>B_o / B (Type C)</td>
+<td style="text-align: right;">0.30 – 0.40</td>
+<td style="text-align: right;">0.32</td>
+</tr>
+<tr>
+<td>T_s / P</td>
+<td style="text-align: right;">0.08 – 0.12</td>
+<td style="text-align: right;">0.114</td>
+</tr>
+<tr>
+<td>L / W (developed)</td>
+<td style="text-align: right;">4 – 5</td>
+<td style="text-align: right;">4.12</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="3.2" id="adopted-pkw-geometry-one-repeating-unit"><span
+class="header-section-number">3.2</span> 3.2 Adopted PKW geometry (one
+repeating unit)</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Description</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N</td>
+<td>Number of PKW units across W</td>
+<td style="text-align: right;"><strong>13</strong></td>
+</tr>
+<tr>
+<td>W_u</td>
+<td>Unit width (= W / N)</td>
+<td style="text-align: right;">3.881 m</td>
+</tr>
+<tr>
+<td>W_i</td>
+<td>Inlet key width</td>
+<td style="text-align: right;"><strong>1.90 m</strong></td>
+</tr>
+<tr>
+<td>W_o</td>
+<td>Outlet key width</td>
+<td style="text-align: right;"><strong>1.50 m</strong></td>
+</tr>
+<tr>
+<td>T_s</td>
+<td>Sidewall thickness</td>
+<td style="text-align: right;"><strong>0.24 m</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Total sidewall length (u/s → d/s)</td>
+<td style="text-align: right;"><strong>6.30 m</strong></td>
+</tr>
+<tr>
+<td>B_b</td>
+<td>Base length (no overhang)</td>
+<td style="text-align: right;"><strong>4.30 m</strong></td>
+</tr>
+<tr>
+<td>B_o</td>
+<td>Downstream overhang</td>
+<td style="text-align: right;"><strong>2.00 m</strong></td>
+</tr>
+<tr>
+<td>B_i</td>
+<td>Upstream overhang (Type C → 0)</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Inlet floor</td>
+<td>horizontal at RL 34.02</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Outlet floor slope (1 V : 3 H)</td>
+<td>from RL 36.12 to RL 34.02 over 6.30 m</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Developed crest length = N (W_i + W_o + 2B)</td>
+<td style="text-align: right;"><strong>208.0 m</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Geometry checks: - Width: 13 × 3.881 = 50.45 m ✓ - Unit width: W_i +
+W_o + 2 T_s = 1.90 + 1.50 + 0.48 = 3.88 m ✓</p>
+<h2 data-number="3.3" id="plan-layout-one-unit-schematic"><span
+class="header-section-number">3.3</span> 3.3 Plan layout (one unit,
+schematic)</h2>
+<pre><code>       ┌─ side wall (T_s=0.24, top RL 36.12) ─────────────┐
+       │                                                  │
+  W_i  │  INLET KEY                                       │
+=1.90  │  floor horiz @ 34.02, closed by apex @ X=4.30    │
+       │                                                  │ (no inlet
+       │  ┌── inlet apex wall ──┐                         │  floor in
+       ├──┴──── side wall ──────┴─────────────────────────┤  4.30→6.30)
+       │                                                  │
+  W_o  │  OUTLET KEY                                      │
+=1.50  │  floor slopes 1:3 from RL 36.12 (X=0) →          │
+       │                       RL 34.02 (X=6.30, OPEN)    │
+       ├──── side wall ───────────────────────────────────┤
+            X=0       base slab       X=B_b=4.30  overhang  X=B=6.30
+                      (B_b = 4.30)               (B_o = 2.0)</code></pre>
+<h2 data-number="3.4" id="outlet-key-section-along-centreline"><span
+class="header-section-number">3.4</span> 3.4 Outlet-key section (along
+centreline)</h2>
+<pre><code>   Z↑
+36.12 ┤ ╲
+      │  ╲╲╲ outlet floor 1:3
+      │     ╲╲╲
+      │        ╲╲╲
+34.02 ┤───────────╲╲╲────────────────────────
+      │base slab top  ╲╲ apex 34.02
+33.52 ┤───────────────┴─cantilever─────────
+            (B_b=4.30) │   (B_o=2.0)        falling nappe
+      0─────────────4.30────────────6.30 → X</code></pre>
+<h1 data-number="4" id="crest-profile-and-nappe-behaviour"><span
+class="header-section-number">4</span> 4. Crest profile and nappe
+behaviour</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crest cross-section</td>
+<td>Half-round, R = T_s / 2 = 120 mm</td>
+</tr>
+<tr>
+<td>Concrete grade for crest cap</td>
+<td>C30/37, with 20 mm chamfer on lower edges</td>
+</tr>
+<tr>
+<td>Inlet apex nose (downstream end of inlet)</td>
+<td>Rounded, R = T_s = 240 mm</td>
+</tr>
+<tr>
+<td>Outlet apex nose (edge of downstream overhang)</td>
+<td>Square 90°, sharp lower edge for clean nappe detachment</td>
+</tr>
+<tr>
+<td>Wall top deck width</td>
+<td>T_s = 0.24 m, flat finish</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nappe-interference check (outlet keys):</strong></p>
+<ul>
+<li>W_o = 1.50 m</li>
+<li>Nappe thickness off each sidewall crest ≈ 0.4 H = 0.60 m</li>
+<li>Two converging nappes occupy 1.20 m out of 1.50 m → 0.30 m clear →
+acceptable but tight.</li>
+<li><strong>Provide 4 × Ø75 mm PVC vents per overhang</strong>, sloping
+outward, to prevent sub-atmospheric pressure under the nappe.</li>
+</ul>
+<h1 data-number="5"
+id="reinforced-concrete-structural-design-m30-fe500"><span
+class="header-section-number">5</span> 5. Reinforced-concrete structural
+design (M30 / Fe500)</h1>
+<h2 data-number="5.1" id="side-walls-design-action"><span
+class="header-section-number">5.1</span> 5.1 Side walls — design
+action</h2>
+<p>Worst load case: design flood, one adjacent cell drained (maintenance
+or blockage).</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hydrostatic depth at base (P + H = 3.60 m)</td>
+<td style="text-align: right;">35.3 kN/m²</td>
+</tr>
+<tr>
+<td>Hydrostatic force per m of wall length</td>
+<td style="text-align: right;">63.5 kN/m</td>
+</tr>
+<tr>
+<td>Moment at base</td>
+<td style="text-align: right;"><strong>76.2 kN·m/m</strong></td>
+</tr>
+<tr>
+<td>Wall thickness T_s</td>
+<td style="text-align: right;">240 mm</td>
+</tr>
+<tr>
+<td>Effective depth d (50 mm cover + Ø16/2)</td>
+<td style="text-align: right;">192 mm</td>
+</tr>
+<tr>
+<td>M_u,lim = 0.138 f_ck b d²</td>
+<td style="text-align: right;">149 kN·m/m → OK (factor 1.96)</td>
+</tr>
+<tr>
+<td>Required A_st</td>
+<td style="text-align: right;">1024 mm²/m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provide:</strong> - Vertical (tension face): <strong>T16 @
+150 c/c</strong> both faces (load reverses cell-to-cell). - Horizontal
+distribution: <strong>T12 @ 200 c/c</strong> both faces. - Concrete
+cover: 50 mm clear. - Shear τ_v = 0.33 N/mm² &lt; τ_c (0.55 N/mm²) →
+<strong>no stirrups required</strong>.</p>
+<h2 data-number="5.2" id="inlet-and-outlet-apex-walls"><span
+class="header-section-number">5.2</span> 5.2 Inlet and outlet apex
+walls</h2>
+<p>Same reinforcement detailing as side walls. Verify two-way action
+with simplified strip method — both directions critical at base.</p>
+<h2 data-number="5.3"
+id="outlet-floor-sloping-ramp-2.0-m-cantilever-overhang"><span
+class="header-section-number">5.3</span> 5.3 Outlet floor (sloping ramp
++ 2.0 m cantilever overhang)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slab thickness</td>
+<td style="text-align: right;">200 mm</td>
+</tr>
+<tr>
+<td>Cantilever span B_o</td>
+<td style="text-align: right;">2.00 m</td>
+</tr>
+<tr>
+<td>Self-weight + water column above (worst at upstream root)</td>
+<td style="text-align: right;">41 kN/m²</td>
+</tr>
+<tr>
+<td>Cantilever moment at root</td>
+<td style="text-align: right;"><strong>82 kN·m/m</strong></td>
+</tr>
+<tr>
+<td>Effective depth d (50 mm cover + Ø16/2)</td>
+<td style="text-align: right;">142 mm</td>
+</tr>
+<tr>
+<td>Required A_st</td>
+<td style="text-align: right;">1260 mm²/m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provide:</strong> - Top face (cantilever tension):
+<strong>T16 @ 150 c/c</strong>. - Bottom face (distribution):
+<strong>T12 @ 200 c/c</strong>.</p>
+<h1 data-number="6" id="base-slab-cutoffs-and-uplift"><span
+class="header-section-number">6</span> 6. Base slab, cutoffs and
+uplift</h1>
+<h2 data-number="6.1" id="base-slab-and-cutoffs"><span
+class="header-section-number">6.1</span> 6.1 Base slab and cutoffs</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base slab top RL</td>
+<td style="text-align: right;">34.02</td>
+</tr>
+<tr>
+<td>Base slab thickness</td>
+<td style="text-align: right;"><strong>0.50 m</strong></td>
+</tr>
+<tr>
+<td>Base slab bottom RL</td>
+<td style="text-align: right;">33.52</td>
+</tr>
+<tr>
+<td>Slab plan dimensions per unit</td>
+<td style="text-align: right;">6.30 × 3.881 m</td>
+</tr>
+<tr>
+<td>Upstream cutoff wall</td>
+<td style="text-align: right;">1.5 m deep × 0.40 m thick, bottom RL
+32.02</td>
+</tr>
+<tr>
+<td>Downstream cutoff wall</td>
+<td style="text-align: right;">1.5 m deep × 0.40 m thick, bottom RL
+32.02</td>
+</tr>
+<tr>
+<td>Slab reinforcement</td>
+<td style="text-align: right;">T16 @ 150 c/c both ways, top and
+bottom</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="6.2"
+id="lanes-weighted-creep-ratio-static-no-flow"><span
+class="header-section-number">6.2</span> 6.2 Lane’s weighted creep ratio
+(static, no flow)</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vertical creep (cutoffs + slab)</td>
+<td style="text-align: right;">3.50 m</td>
+</tr>
+<tr>
+<td>Horizontal creep (6.30 / 3)</td>
+<td style="text-align: right;">2.10 m</td>
+</tr>
+<tr>
+<td>Total weighted creep L_w</td>
+<td style="text-align: right;">5.60 m</td>
+</tr>
+<tr>
+<td>Static head differential H_s</td>
+<td style="text-align: right;">3.82 m</td>
+</tr>
+<tr>
+<td><strong>C = L_w / H_s</strong></td>
+<td style="text-align: right;"><strong>1.47</strong> (≥ 1.4 for sound
+rock / hard clay) ✓</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="6.3" id="uplift-management"><span
+class="header-section-number">6.3</span> 6.3 Uplift management</h2>
+<ul>
+<li>Uplift varies linearly 40.2 kN/m² (heel) → 7.8 kN/m² (toe).</li>
+<li>Average 24 kN/m² vs. 0.50 m slab self-weight 12 kN/m² → relief
+required.</li>
+<li><strong>Provide pressure-relief weep holes</strong>: Ø75 mm PVC at
+1.5 m c/c through the downstream third of the slab, on a 300 mm
+graded-aggregate filter blanket, daylighting into the stilling
+basin.</li>
+</ul>
+<h1 data-number="7" id="stilling-basin-usbr-type-iii"><span
+class="header-section-number">7</span> 7. Stilling basin (USBR Type
+III)</h1>
+<p>Basin floor set at RL 32.30 (matches existing downstream ground; 1.72
+m below PKW base).</p>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drop from crest to basin floor</td>
+<td style="text-align: right;">3.82 m</td>
+</tr>
+<tr>
+<td>Total head at basin entry</td>
+<td style="text-align: right;">5.32 m</td>
+</tr>
+<tr>
+<td>Entry velocity V₁</td>
+<td style="text-align: right;">10.2 m/s</td>
+</tr>
+<tr>
+<td>Entry depth y₁ = q / V₁</td>
+<td style="text-align: right;">0.46 m</td>
+</tr>
+<tr>
+<td>Froude number F₁</td>
+<td style="text-align: right;"><strong>4.79</strong> (Type III range 4.5
+– 17) ✓</td>
+</tr>
+<tr>
+<td>Sequent depth y₂</td>
+<td style="text-align: right;"><strong>2.84 m</strong></td>
+</tr>
+<tr>
+<td>Required tailwater RL</td>
+<td style="text-align: right;">35.14 m</td>
+</tr>
+<tr>
+<td>Basin length L_b = 2.7 y₂</td>
+<td style="text-align: right;">7.70 m → <strong>adopt 8.0
+m</strong></td>
+</tr>
+<tr>
+<td>Basin width</td>
+<td style="text-align: right;">50.45 m</td>
+</tr>
+<tr>
+<td>Training-wall height</td>
+<td style="text-align: right;">3.50 m above basin floor (top RL 35.80),
+tapering to 0 over 5 m d/s</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.1" id="appurtenances"><span
+class="header-section-number">7.1</span> 7.1 Appurtenances</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Element</th>
+<th>Dimensions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chute blocks (u/s end of basin)</td>
+<td>h = w = 0.46 m, spacing 0.46 m, full width (~54 blocks)</td>
+</tr>
+<tr>
+<td>Baffle blocks (at 0.8 y₂ = 2.30 m from chute blocks)</td>
+<td>h₃ = 0.67 m, spacing 0.67 m c/c, vertical upstream face</td>
+</tr>
+<tr>
+<td>Dentated end sill</td>
+<td>h₄ = 0.43 m (0.15 y₂), 0.43 m wide dents</td>
+</tr>
+<tr>
+<td>Riprap apron beyond end sill</td>
+<td>0.50 m thick × 6 m long, D₅₀ = 250 mm, on 150 mm filter</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Caution:</strong> Required tailwater 35.14 m must be
+confirmed against the natural downstream channel rating curve. If
+natural TW is lower than 35.14 m, deepen the basin floor or add a
+stepped end sill.</p>
+<h1 data-number="8" id="levels-schedule"><span
+class="header-section-number">8</span> 8. Levels schedule</h1>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: right;">RL (m MSL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tank bund top</td>
+<td style="text-align: right;">38.10</td>
+</tr>
+<tr>
+<td>Design HFL</td>
+<td style="text-align: right;">37.62</td>
+</tr>
+<tr>
+<td>PKW crest (FSL)</td>
+<td style="text-align: right;"><strong>36.12</strong></td>
+</tr>
+<tr>
+<td>Access road / bridge deck (recommended)</td>
+<td style="text-align: right;">37.80</td>
+</tr>
+<tr>
+<td>PKW base slab top</td>
+<td style="text-align: right;">34.02</td>
+</tr>
+<tr>
+<td>PKW base slab bottom</td>
+<td style="text-align: right;">33.52</td>
+</tr>
+<tr>
+<td>Bottom of upstream cutoff</td>
+<td style="text-align: right;">32.02</td>
+</tr>
+<tr>
+<td>Stilling basin floor</td>
+<td style="text-align: right;">32.30</td>
+</tr>
+<tr>
+<td>Top of end sill</td>
+<td style="text-align: right;">32.73</td>
+</tr>
+<tr>
+<td>Bottom of downstream cutoff</td>
+<td style="text-align: right;">30.80</td>
+</tr>
+<tr>
+<td>Downstream ground (riprap zone)</td>
+<td style="text-align: right;">32.30</td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="9"
+id="indicative-bill-of-quantities-whole-50.45-m-structure"><span
+class="header-section-number">9</span> 9. Indicative bill of quantities
+(whole 50.45 m structure)</h1>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Unit</th>
+<th style="text-align: right;">Quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excavation (foundation + cutoffs)</td>
+<td>m³</td>
+<td style="text-align: right;">620</td>
+</tr>
+<tr>
+<td>Lean concrete blinding (75 mm)</td>
+<td>m³</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Structural concrete C30/37 (PKW + slab + apex walls)</td>
+<td>m³</td>
+<td style="text-align: right;">245</td>
+</tr>
+<tr>
+<td>Structural concrete C25/30 (stilling basin)</td>
+<td>m³</td>
+<td style="text-align: right;">170</td>
+</tr>
+<tr>
+<td>Reinforcement Fe500 (≈ 120 kg/m³)</td>
+<td>t</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>PVC weep holes Ø75 mm (slab)</td>
+<td>no.</td>
+<td style="text-align: right;">140</td>
+</tr>
+<tr>
+<td>PVC vents Ø75 mm (overhang)</td>
+<td>no.</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr>
+<td>Riprap, D₅₀ = 250 mm</td>
+<td>m³</td>
+<td style="text-align: right;">160</td>
+</tr>
+<tr>
+<td>Filter blanket 150 mm</td>
+<td>m²</td>
+<td style="text-align: right;">320</td>
+</tr>
+<tr>
+<td>Demolition of existing 50.45 m linear weir</td>
+<td>LS</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="10"
+id="open-items-and-cautions-for-the-next-stage"><span
+class="header-section-number">10</span> 10. Open items and cautions for
+the next stage</h1>
+<ol type="1">
+<li><strong>Freeboard 0.48 m</strong> to bund top is tight (ICOLD / IS
+4410 prefer ≥ 0.5 m above HFL plus wind setup). Recommend either (a)
+raising the bund by 0.30 m for 50 m on either side of the spillway, or
+(b) re-routing the design flood with revised peak attenuation.</li>
+<li><strong>Tailwater rating</strong> at the downstream channel is
+required to confirm the stilling basin floor RL 32.30 contains the
+hydraulic jump (M1/M2 backwater check needed; cross-section and slope to
+be provided).</li>
+<li><strong>Foundation material</strong> assumed to be hard clay or
+weathered rock (Lane C ≥ 1.4). If site SPT / borehole logs indicate
+residual soil or alluvium, cutoff depths must be increased
+proportionately.</li>
+<li><strong>Approach channel skew</strong>: the existing curved approach
+should be straightened or guide-walled for at least 1.5 W ≈ 75 m
+upstream of the PKW; C_w drops 15 – 25 % under skewed inflow.</li>
+<li><strong>Existing 1.7 × 1.7 m scour gate</strong> is to be retained;
+ensure its sill RL and chute do not interfere with the new training
+walls.</li>
+<li><strong>Construction joints</strong>: vertical at every 4th unit
+(~15.5 m centres); install 230 mm PVC water-bar at every joint with 20
+mm expansion gap.</li>
+</ol>
+<h1 data-number="11" id="references"><span
+class="header-section-number">11</span> 11. References</h1>
+<ol type="1">
+<li>Lempérière, F. &amp; Ouamane, A. (2003). <em>The Piano Keys weir: a
+new cost-effective solution for spillways.</em> Hydropower &amp; Dams
+10(4).</li>
+<li>Pralong, J. et al. (2011). <em>A naming convention for the Piano Key
+Weirs geometrical parameters.</em> In: <em>Labyrinth and Piano Key
+Weirs</em> (CRC Press).</li>
+<li>Machiels, O. (2012). <em>Experimental study of the hydraulic
+behaviour of Piano Key Weirs.</em> PhD thesis, University of Liège.</li>
+<li>Leite Ribeiro, M., Pfister, M., Schleiss, A.J. &amp; Boillat, J.-L.
+(2012). <em>Hydraulic design of A-type Piano Key Weirs.</em> Journal of
+Hydraulic Research, 50(4).</li>
+<li>USBR (1987). <em>Design of Small Dams</em> — Chapter 9, Stilling
+Basins.</li>
+<li>Lane, E.W. (1935). <em>Security from under-seepage masonry dams on
+earth foundations.</em> Trans. ASCE, 100.</li>
+</ol>
+<hr />
+<p><em>End of Memo — Revision 0, May 2026</em></p>
+</body>
+</html>

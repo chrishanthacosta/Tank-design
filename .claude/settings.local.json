@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pandoc --version)",
+      "Bash(pandoc Kachchimaduwa_PKW_Design_Memo.md -o Kachchimaduwa_PKW_Design_Memo.docx --toc --toc-depth=2 --number-sections)",
+      "Bash(pandoc Kachchimaduwa_PKW_Design_Memo.md -o Kachchimaduwa_PKW_Design_Memo.pdf --toc --toc-depth=2 --number-sections)",
+      "Bash(pandoc Kachchimaduwa_PKW_Design_Memo.md -o Kachchimaduwa_PKW_Design_Memo.html --toc --toc-depth=2 --number-sections --standalone --metadata title=\"Kachchimaduwa PKW Design Memo\")",
+      "Bash(npm install *)",
+      "Bash(npm run *)"
+    ]
+  }
+}
